@@ -1,0 +1,31 @@
+﻿<UserControl x:Class="ToDoList.Views.SideView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ToDoList.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="200">
+    <Grid Background="#3c334e" >
+        <Grid.RowDefinitions >
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="150"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+            
+        <!-- BINDINGS MISSING IN THE TEXTBLOCKS -->
+        <StackPanel Grid.Row="1" >
+            <TextBlock Text="My day" FontWeight="Bold" Margin="10,10,0,0" Foreground="White"/>
+            <TextBlock Text="My day (0)" Margin="20,5,0,0" Foreground="White"/>
+            <TextBlock Text="Next 7 days (0)" Margin="20,5,0,0" Foreground="White"/>
+            <TextBlock Text="All my tasks (0)" Margin="20,5,0,0" Foreground="White"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2">
+            <TextBlock Text="My Lists" FontWeight="Bold" Margin="10,10,0,0" Foreground="White"/>
+            <TextBlock Text="Personal (0)" Margin="20,5,0,0" Foreground="White"/>
+            <TextBlock Text="Work (0)" Margin="20,5,0,0" Foreground="White"/>
+            <TextBlock Text="Grocery Lists (0)" Margin="20,5,0,0" Foreground="White"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
