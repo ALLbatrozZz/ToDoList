@@ -8,7 +8,7 @@
              d:DesignHeight="450" d:DesignWidth="600">
     <Grid Background="#aa8ac6">
         <Grid.RowDefinitions>
-            <RowDefinition Height="110"/>
+            <RowDefinition Height="80"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="80"/>
         </Grid.RowDefinitions>
@@ -21,20 +21,46 @@
 
         <StackPanel Grid.Row="1">
             <!-- ALL THE TASKS WILL BE SHOWED HERE -->
+            <ListView ItemsSource="{Binding Tasks}" Margin="30,5,30,5" Height="280">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <Border CornerRadius="10" Background="#F7F7F7" BorderBrush="LightBlue" BorderThickness="1" Margin="2,2,2,2">
+                            <StackPanel Orientation="Vertical">
+                                <StackPanel Orientation="Horizontal">
+                                    <CheckBox IsChecked="{Binding IsCompleted}" Margin="2,2,2,2"/>
+                                    <TextBlock Text="{Binding TaskName}" Margin="3,2,2,2">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsCompleted}" Value="True">
+                                                    <Setter Property="TextDecorations" Value="Strikethrough"/>
+                                                </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <TextBlock Text="{Binding ExpDate}" Margin="2,2,2,2"/>
+                                <TextBlock Text="{Binding Category}" Margin="2,2,2,2"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
         </StackPanel>
         <!-- WE MUST CHANGE IT TO ACOMPLISH MVVM -->
         <StackPanel Grid.Row="2" Background="#d8c6e0" Margin="5">
             <StackPanel Orientation="Horizontal">
-                <TextBox Height="30" Width="300" Margin="20,5,0,5" BorderThickness="1" Background="#d8c6e0" />
-                <Button Content="+" Width="30" Height="30" Margin="220,5,0,5" Background="#3c334e" Foreground="White"/>
+                
+                <TextBox Text="{Binding TaskTitle, UpdateSourceTrigger=PropertyChanged}" Height="30" Width="300" Margin="20,5,0,5" BorderThickness="1" Background="#d8c6e0" />
+                <Button Command="{Binding AddTaskCommand}" Content="+" Width="30" Height="30" Margin="220,5,0,5" Background="#3c334e" Foreground="White"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
-                <ComboBox Height="25" Width="150" Margin="20,0,0,0" SelectedIndex="0">
-                    <ComboBoxItem Content="Personal"/>
-                    <ComboBoxItem Content="Work"/>
-                    <ComboBoxItem Content="Grocery"/>
+                <ComboBox ItemsSource="{Binding TaskTypes}" SelectedItem="{Binding SelectedTypeTask, UpdateSourceTrigger=PropertyChanged}" Height="25" Width="150" Margin="20,0,0,0" SelectedIndex="0">
+                    
                 </ComboBox>
-                <DatePicker Width="150" Height="25" Margin="50,0,0,0"/>
+                <DatePicker SelectedDate="{Binding TaskDate, UpdateSourceTrigger=PropertyChanged}" Width="150" Height="25" Margin="50,0,0,0"/>
             </StackPanel>
         </StackPanel>
             
