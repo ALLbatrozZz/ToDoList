@@ -7,11 +7,27 @@ namespace ToDoList.Models
 {
     public class TaskModel : BaseViewModel
     {
-        public string? TaskName { get; set; }
-        public DateTime? ExpDate { get; set; }
-        public string? Category { get; set; }
+
+        private string? _category;
+        public string? Category {
+            get
+            {
+                return _category;
+            }
+            set
+            {
+                if (_category != value)
+                {
+                        _category = value;
+                        OnPropertyChanged(nameof(Category));
+                }
+
+            }
+            
+        }
+
         private bool _isCompleted;
-        public bool IsCompleted 
+        public bool IsCompleted
         {
             get
             {
@@ -23,6 +39,64 @@ namespace ToDoList.Models
                 {
                     _isCompleted = value;
                     OnPropertyChanged(nameof(IsCompleted));
+                }
+            }
+        }
+
+
+        private string? _taskName;
+
+        public string? TaskName 
+        {
+            get
+            {
+                return _taskName;
+            }
+
+
+            set
+            {
+                if (_taskName != value)
+                {
+                    _taskName = value;
+                    OnPropertyChanged(nameof(TaskName));
+                }
+            } 
+        }
+
+        private DateTime? _expDate;
+        public DateTime? ExpDate 
+        {
+            get
+            {
+                return _expDate;
+            }
+
+            set
+            {
+                if (_expDate != value)
+                {
+                    _expDate = value;
+                    OnPropertyChanged(nameof(ExpDate));
+                }
+            }
+        }
+
+
+        private bool _isEditing;
+
+        public bool IsEditing
+        {
+            get
+            {
+                return _isEditing;
+            }
+            set
+            {
+                if (_isEditing != value)
+                {
+                    _isEditing = value;
+                    OnPropertyChanged(nameof(IsEditing));
                 }
             }
         }

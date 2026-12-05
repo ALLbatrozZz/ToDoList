@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ToDoList.ViewModel
 {
-    public class MainViewModel
+    public class MainViewModel : BaseViewModel
     {
         
         public SideViewModel SideVM { get; }

@@ -19,7 +19,8 @@
             <TextBlock Text="My day" FontWeight="Bold" Margin="10,10,0,0" Foreground="White"/>
             <TextBlock Text="My day (0)" Margin="20,5,0,0" Foreground="White"/>
             <TextBlock Text="Next 7 days (0)" Margin="20,5,0,0" Foreground="White"/>
-            <TextBlock Text="All my tasks (0)" Margin="20,5,0,0" Foreground="White"/>
+            <Button  Content="All my tasks (0)" Margin="20,5,20,0" Foreground="White" Background="Transparent" BorderBrush="Transparent" Cursor="Hand" HorizontalAlignment="Left"
+                     Command="{Binding DataContext.SelectedSectionCommand,RelativeSource={RelativeSource AncestorType={x:Type UserControl}}}" CommandParameter="My Day"/>
         </StackPanel>
         <StackPanel Grid.Row="2">
             <TextBlock Text="My Lists" FontWeight="Bold" Margin="10,10,0,0" Foreground="White"/>

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Windows.Input;
 using System.Text;
+using ToDoList.Models;
 
 namespace ToDoList.Commands
 {
@@ -15,10 +16,7 @@ namespace ToDoList.Commands
             return true;
         }
 
-        public void Execute(object? parameter)
-        {
-            _execute();
-        }
+        
 
 
         private Action _execute;
@@ -26,5 +24,29 @@ namespace ToDoList.Commands
         {
             _execute = execute;
         }
+
+
+        private Action<object?> _executeWithParameter;
+
+        public RelayCommand(Action<object?> execute)
+        {
+            _executeWithParameter = execute;
+        }
+
+        public void Execute(object? parameter)
+        {
+            if (_executeWithParameter != null)
+            {
+                _executeWithParameter(parameter);
+            }
+            else
+            {
+                _execute();
+
+            }
+
+        
+        }
+
     }
 }
